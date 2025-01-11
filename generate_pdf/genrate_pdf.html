@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate PDF</title>
+    <link rel="stylesheet" href="generate_pdf.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.4/jspdf.min.js"></script>
+</head>
+<body>
+    <div id="pdfContent">
+        <header>
+        <img src="EST Fkih Ben Saleh (1).png" class="header-img">
+        <div class="header-txt">                                                    
+            <p>Royaume du Maroc</p>
+            <p>Ministère de l'Education Nationale, de la Formation Professionnelle,</p>
+            <p>de l'Enseignement Supérieur et de la Recherche Scientifique</p>
+            <p>Université Sultan Moulay Slimane</p>
+            <p>L’Ecole Supérieure de Technologie – Fkih Ben Salah</p></div>
+        <img src="UMS.png" class="header-img" >
+        </header>
+        <main>
+
+        <div class="main-txt">
+            <h3>Fiche d'évaluation du</h3>
+            <h3></h3>
+        </div>
+
+        <div class="info">
+            <p><strong>Filiere: </strong></p>
+            <p><strong>Nom & Prénom de l’étudiant : </strong></p>
+            <p><strong>Titre du  : </strong></p>
+            <p><strong>Nom et prénom de l’encadrant : </strong></p>
+            <div class="time-container">
+                <p class="date"><strong>Date de la soutenance : </strong></p>
+                <p class="time"><strong>à </strong></p>
+            </div>
+            <p><strong>Lieu de la soutenance :</strong></p>
+        </div>
+        <div class="evaluation">
+            <p class="t_title">Mode d'évaluation :</p>
+            <table >
+                <tr>
+                <td><p>Rapport</p></td>
+                <td><p class="percent">%</p></td>
+                <td><p class="note">/20</p></td>
+                </tr>
+
+                <tr>
+                    <td><p>Présentation orale et discssions</p></td>
+                    <td><p class="percent">%</p></td>
+                    <td><p class="note">/20</p></td>
+                </tr>
+        
+                <tr>
+                    <td><p>Note des encadrents</p></td>
+                    <td><p class="percent">%</p></td>
+                    <td><p class="note">/20</p></td>
+                </tr>
+                
+                <tr>
+                    <td><p class="foot">Note finale</p></td>
+                    <td><p class="percent foot" >100%</p></td>
+                    <td><p class="note foot">/20</p></td>
+                </tr>
+            </table>
+        </div>
+        <div class="jury">
+            <p class="t_title">Membre de jury :</p>
+            <table>
+                <tr class="jury_txt">
+                    <td><p>Membres</p></td>
+                    <td><p>Nom et Prénom</p></td>
+                    <td><p>Emargement</p></td>
+                </tr>
+            
+            </table>
+        </div>
+        <div class="coordonateur">
+            <div class="cdn">
+                <p class="t_title">Le coordonateur de la filiere</p>
+            </div>
+            <div class="signature-container">
+                <canvas id="coordinatorSignatureCanvas" width="300" height="100"></canvas>
+                <button onclick="clearCoordinatorSignature()">X</button>
+            </div>
+        </div>
+        </main>      
+        <footer>
+            <div class="footer-txt">
+                <p>Ecole Supérieure de Technologie - Fkih Ben Salah</p>
+                <p>Hay Tighnari, Route Nationale N° 11, 23200 Fkih Ben Salah, B.P: 336</p>
+                <p>Tel.:05.23.43.46.66/05.23.43.49.99, 
+                    Email:estfbs@usms.ma , 
+                    Site Web: <a href="http://estfbs.usms.ac.ma/">http://estfbs.usms.ac.ma/</a> </p>
+            </div>
+        </footer>
+        <div class="buttons">
+    <button id="printButton">Imprimer</button> 
+        <button type="submit" class="retoure">
+            <a href="/back-end/fiche_d'evaluation/form/form.php" > Déconnecter </a>
+        </button>
+  </div>
+    </div>
+  
+    <script>
+        //Modifiez  JavaScript pour ajouter cette classe avant de générer le PDF
+        function prepareForPDF() {
+            const elementsToHide = document.querySelectorAll('.block2, #generatePDF, .signature-container button');
+            elementsToHide.forEach(el => el.classList.add('hide-for-pdf'));
+
+            const canvases = document.querySelectorAll('canvas');
+            canvases.forEach(canvas => canvas.style.border = 'none');
+        }
+
+        function restoreAfterPDF() {
+            const elementsToShow = document.querySelectorAll('.hide-for-pdf');
+            elementsToShow.forEach(el => el.classList.remove('hide-for-pdf'));
+
+            const canvases = document.querySelectorAll('canvas');
+            canvases.forEach(canvas => canvas.style.border = '1px solid #000');
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="generate_signature.js"></script>
+    <script src="befor_genrate_pdf.js"></script>
+    <script src="genrate_pdf.js"></script>
+</body>
+</html>
